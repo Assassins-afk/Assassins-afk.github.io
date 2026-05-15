@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Даниил — Junior Python / JavaScript Developer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0d1117;
+            color: #c9d1d9;
+            line-height: 1.7;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            color: #58a6ff;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: #8b949e;
+            margin-bottom: 20px;
+        }
+
+        .contacts {
+            font-size: 0.95rem;
+            color: #8b949e;
+            margin-bottom: 35px;
+        }
+
+        .contacts a {
+            color: #58a6ff;
+            text-decoration: none;
+            margin-right: 15px;
+        }
+
+        .contacts a:hover {
+            text-decoration: underline;
+        }
+
+        h2 {
+            font-size: 1.4rem;
+            color: #f0f6fc;
+            border-bottom: 1px solid #21262d;
+            padding-bottom: 8px;
+            margin-top: 35px;
+            margin-bottom: 15px;
+        }
+
+        .skills-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 15px;
+        }
+
+        .skills-table td {
+            padding: 6px 10px;
+            vertical-align: top;
+        }
+
+        .skills-table td:first-child {
+            color: #58a6ff;
+            font-weight: bold;
+            width: 140px;
+            white-space: nowrap;
+        }
+
+        .project {
+            background: #161b22;
+            border: 1px solid #21262d;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .project h3 {
+            color: #f0f6fc;
+            margin-bottom: 5px;
+        }
+
+        .project .stack {
+            color: #8b949e;
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+        }
+
+        .project ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .project ul li {
+            padding-left: 18px;
+            position: relative;
+            margin-bottom: 6px;
+        }
+
+        .project ul li::before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            color: #58a6ff;
+        }
+
+        .project a {
+            color: #58a6ff;
+            text-decoration: none;
+        }
+
+        .project a:hover {
+            text-decoration: underline;
+        }
+
+        pre {
+            background: #0d1117;
+            border: 1px solid #21262d;
+            border-radius: 6px;
+            padding: 15px;
+            overflow-x: auto;
+            font-size: 0.85rem;
+            margin-top: 10px;
+            color: #c9d1d9;
+        }
+
+        .footer {
+            text-align: center;
+            color: #484f58;
+            font-size: 0.8rem;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <!-- ====== ШАПКА ====== -->
+        <h1>Даниил</h1>
+        <p class="subtitle">Junior Python / JavaScript Developer</p>
+        <p class="contacts">
+            📍 Новосибирск, Россия &nbsp;|&nbsp;
+            📧 <a href="mailto:assassinsdevoloper@gmail.com">assassinsdevoloper@gmail.com</a> &nbsp;|&nbsp;
+            🔗 <a href="https://github.com/Assassins-afk" target="_blank">github.com/Assassins-afk</a>
+        </p>
+
+        <!-- ====== НАВЫКИ ====== -->
+        <h2>🛠 Навыки</h2>
+        <table class="skills-table">
+            <tr>
+                <td>Языки</td>
+                <td>Python, JavaScript (базовый)</td>
+            </tr>
+            <tr>
+                <td>Бэкенд</td>
+                <td>Django (изучаю), Node.js (базово)</td>
+            </tr>
+            <tr>
+                <td>Фронтенд</td>
+                <td>HTML (изучаю), CSS (изучаю)</td>
+            </tr>
+            <tr>
+                <td>Инструменты</td>
+                <td>Git, GitHub, VS Code, PyCharm</td>
+            </tr>
+            <tr>
+                <td>Алгоритмы</td>
+                <td>Структуры данных, сложность алгоритмов, LeetCode</td>
+            </tr>
+        </table>
+
+        <!-- ====== ПРОЕКТЫ ====== -->
+        <h2>💻 Проекты</h2>
+
+        <!-- Проект 1: Battle Core -->
+        <div class="project">
+            <h3>1. Battle Core — консольная RPG-механика боя</h3>
+            <p class="stack">Стек: Python 3.11, ООП</p>
+            <ul>
+                <li>Реализовал классовую архитектуру: Hero, Enemy, BattleArena</li>
+                <li>Система урона с модификаторами (крит. удар)</li>
+                <li>Интерактивный ввод через input(): игрок выбирает — начать игру или выйти</li>
+                <li>Обработка состояний персонажа (жив/мёртв) через исключения</li>
+            </ul>
+            <p style="margin-top: 10px; font-style: italic; color: #8b949e;">
+                Сложности: пришлось дважды переписывать архитектуру, чтобы разделить логику героя и экрана. 
+                Разобрался с принципом Single Responsibility.
+            </p>
+            <pre>class Race:
+    """Базовый класс для всех рас"""
+    def __init__(self, health, damage):
+        self.health = health
+        self.max_health = health
+        self.damage = damage
+
+    def take_damage(self, amount):
+        """Метод получения урона"""
+        self.health -= amount
+        if self.health < 0:
+            self.health = 0
+        return self.health
+
+    def is_alive(self):
+        """Проверка, жив ли персонаж"""
+        return self.health > 0
+
+    def attack(self, enemy):
+        """Метод атаки для всех рас"""
+        damage_dealt = self.calculate_damage()
+        enemy.take_damage(damage_dealt)
+        print(f"⚔️ {self.race_name} атакует и наносит {damage_dealt} урона!")
+        self.special_attack_effect(enemy)
+        return damage_dealt
+
+class Orc(Race):
+    def __init__(self, health, damage):
+        super().__init__(health, damage)
+        self.race_name = 'Орк'
+        self.base_damage = damage
+        self.berserk_activated = False
+
+    def activate_berserk(self):
+        """Активация режима Берсерка при низком здоровье"""
+        bonus = random.randint(45, 60)
+        self.damage += bonus
+        self.berserk_activated = True
+        print(f"🔥 ОРК ВПАДАЕТ В ЯРОСТЬ! Атака увеличена на {bonus}!")
+
+    def take_damage(self, amount):
+        """Переопределяем получение урона для активации берсерка"""
+        self.health -= amount
+        if 0 < self.health <= 10 and not self.berserk_activated:
+            self.activate_berserk()
+        return self.health</pre>
+            <p style="margin-top: 8px; font-style: italic; color: #8b949e;">
+                Фрагмент кода: наследование, переопределение методов и механика берсерка у орка.
+            </p>
+            <p style="margin-top: 8px;">
+                Код: <a href="https://github.com/Assassins-afk/Home-Work" target="_blank">github.com/Assassins-afk/Home-Work</a>
+            </p>
+        </div>
+
+        <!-- Проект 2: LeetCode Challenge -->
+        <div class="project">
+            <h3>2. LeetCode Challenge — решения на Python и JavaScript</h3>
+            <p class="stack">Стек: Python, JavaScript, алгоритмы</p>
+            <ul>
+                <li>Решено 50+ задач (Easy / Medium / Hard)</li>
+                <li>Код разбит по темам: /arrays, /strings, /trees</li>
+            </ul>
+            <p style="margin-top: 8px; font-style: italic; color: #8b949e;">
+                Подход: сначала пробую решить сам, затем сверяюсь с оптимальным решением. 
+                Для сложных тем (динамика, графы) смотрю англоязычные разборы.
+            </p>
+            <pre># Two Sum — O(n) через хеш-таблицу
+def two_sum(nums: List[int], target: int) -> List[int]:
+    seen = {}
+    for i, num in enumerate(nums):
+        if target - num in seen:
+            return [seen[target - num], i]
+        seen[num] = i</pre>
+            <p style="margin-top: 8px;">
+                Репозиторий: <a href="https://github.com/Assassins-afk/leet_code" target="_blank">github.com/Assassins-afk/leet_code</a>
+            </p>
+        </div>
+
+        <!-- Проект 3: Telegram Support Bot -->
+        <div class="project">
+            <h3>3. Telegram Support Bot — система поддержки пользователей</h3>
+            <p class="stack">Стек: Python, pyTelegramBotAPI</p>
+            <ul>
+                <li>Бот с интерактивным меню: пользователь выбирает проблему из списка</li>
+                <li>Готовые решения для частых проблем (ошибка оплаты, интернет, активация)</li>
+                <li>Возможность описать уникальную проблему — обращение уходит администратору</li>
+                <li>Кнопка связи со специалистом через Telegram</li>
+                <li>Система навигации с кнопкой «Назад» для возврата в главное меню</li>
+            </ul>
+            <p style="margin-top: 10px; font-style: italic; color: #8b949e;">
+                Бот был частью связки из двух ботов (магазин VPN + поддержка). Версия магазина не сохранилась, 
+                но бот поддержки полностью функционален и готов к использованию.
+            </p>
+            <pre># Словарь готовых решений проблем
+solutions = {
+    'button1': ('✅ Проверьте, правильно ли указана ваша платежная карта.\n'
+                '✅ Убедитесь, что на вашей карте достаточно средств.\n'
+                '✅ Попробуйте провести оплату снова спустя некоторое время.\n'
+                '✅ Если вам не помогли мои советы, нажмите на кнопку назад и обратитесь к специалисту.'),
+    'button2': ('✅ Проверьте, подключено ли ваше устройство к интернету.\n'
+                '✅ Перезагрузите устройство и повторите попытку заново.\n'
+                '✅ Если вам не помогли мои советы, нажмите на кнопку назад и обратитесь к специалисту.'),
+}
+
+# Обработка callback-запросов
+@bot.callback_query_handler(func=lambda call: True)
+def callback_handler(call):
+    if call.data in solutions.keys():
+        solution = solutions.get(call.data)
+        bot.send_message(call.message.chat.id, solution, reply_markup=get_back_keyboard())
+    elif call.data == 'button4':
+        bot.send_message(call.message.chat.id, 'Опишите подробно свою проблему.',
+                         reply_markup=types.ForceReply(selective=True))</pre>
+            <p style="margin-top: 8px; font-style: italic; color: #8b949e;">
+                Фрагмент кода: словарь решений и обработчик callback-запросов.
+            </p>
+        </div>
+
+        <!-- Проект 4: Личный сайт-портфолио -->
+        <div class="project">
+            <h3>4. Личный сайт-портфолио</h3>
+            <p class="stack">Стек: HTML, CSS, GitHub Pages</p>
+            <ul>
+                <li>Сверстал этот сайт с нуля без конструкторов</li>
+                <li>Настроил бесплатный хостинг через GitHub Pages</li>
+                <li>Сайт живёт на домене assassins-afk.github.io</li>
+            </ul>
+        </div>
+
+        <!-- ====== АНГЛИЙСКИЙ ====== -->
+        <h2>🇬🇧 Английский язык</h2>
+        <p>Уровень A1. Читаю техническую документацию, пишу код на английском. Планирую поднять до B1.</p>
+
+        <div class="footer">
+            © 2024 Даниил · <a href="https://github.com/Assassins-afk" style="color: #484f58;">GitHub</a>
+        </div>
+
+    </div>
+</body>
+</html>
